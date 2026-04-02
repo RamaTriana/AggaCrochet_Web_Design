@@ -17,19 +17,16 @@
     <nav>
       <div class="container nav-container">
         <a href="index.html" class="logo"> <span>🧶</span> Agga Crochet </a>
-
         <ul class="nav-menu">
-          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="index.html">Beranda</a></li>
           <li><a href="marketplace.html">Marketplace</a></li>
           <li><a href="pattern.html" class="active">Pattern</a></li>
           <li><a href="cart.html">Keranjang</a></li>
           <li><a href="profile.html">Profil</a></li>
         </ul>
-
         <div class="nav-right">
           <a href="cart.html" class="cart-icon" id="cart-icon">
-            🛒
-            <span class="cart-count" id="cart-count">0</span>
+            🛒 <span class="cart-count" id="cart-count">0</span>
           </a>
           <div class="hamburger" id="hamburger">☰</div>
         </div>
@@ -42,7 +39,7 @@
         <h1>Pattern &amp; Tutorial</h1>
         <p>
           Belajar merajut bersama Agga Crochet. Dari tutorial pemula hingga
-          event spesial, semua ada di sini 💕
+          event spesial 💕
         </p>
       </div>
     </div>
@@ -56,7 +53,6 @@
             id="searchInput"
             class="search-input"
             placeholder="Cari tutorial, event, atau artikel..." />
-
           <select id="categoryFilter">
             <option value="all">Semua Kategori</option>
             <option value="tutorial">Tutorial</option>
@@ -67,16 +63,14 @@
       </div>
     </div>
 
-    <!-- PATTERN CONTENT -->
+    <!-- PATTERN GRID -->
     <section class="content-section">
       <div class="container">
-        <div class="pattern-grid" id="patternGrid">
-          <!-- Konten di-generate oleh JavaScript -->
-        </div>
+        <div class="pattern-grid" id="patternGrid"></div>
       </div>
     </section>
 
-    <!-- MODAL DETAIL -->
+    <!-- MODAL -->
     <div class="modal" id="detailModal">
       <div class="modal-content">
         <div class="modal-header">
@@ -92,9 +86,7 @@
             ×
           </button>
         </div>
-        <div class="modal-body" id="modalBody">
-          <!-- Isi modal diisi oleh JS -->
-        </div>
+        <div class="modal-body" id="modalBody"></div>
       </div>
     </div>
 
@@ -102,78 +94,6 @@
     <div id="toast" class="toast">
       <span id="toast-text"></span>
     </div>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <div class="footer-logo">🧶 Agga Crochet</div>
-            <p style="margin-top: 16px; max-width: 320px">
-              Handmade crochet dari Bali dengan penuh cinta. Temukan kehangatan
-              di setiap benang.
-            </p>
-            <div
-              style="
-                margin-top: 30px;
-                display: flex;
-                gap: 16px;
-                font-size: 28px;
-              ">
-              <a href="#" style="color: #ebc9a8">📸</a>
-              <a href="#" style="color: #ebc9a8">🐦</a>
-              <a href="#" style="color: #ebc9a8">📘</a>
-            </div>
-          </div>
-
-          <div>
-            <strong style="display: block; margin-bottom: 16px"
-              >Navigasi</strong
-            >
-            <a href="index.html" class="footer-link">Beranda</a>
-            <a href="marketplace.html" class="footer-link">Marketplace</a>
-            <a href="pattern.html" class="footer-link"
-              >Pattern &amp; Tutorial</a
-            >
-            <a href="cart.html" class="footer-link">Keranjang</a>
-            <a href="profile.html" class="footer-link">Profil</a>
-          </div>
-
-          <div>
-            <strong style="display: block; margin-bottom: 16px"
-              >Kategori</strong
-            >
-            <a href="#" class="footer-link">Boneka Amigurumi</a>
-            <a href="#" class="footer-link">Gantungan Kunci</a>
-            <a href="#" class="footer-link">Headband &amp; Topi</a>
-            <a href="#" class="footer-link">Tas Rajut</a>
-          </div>
-
-          <div>
-            <strong style="display: block; margin-bottom: 16px"
-              >Kontak Kami</strong
-            >
-            <p>📍 Denpasar, Bali</p>
-            <p>📞 +62 812-3456-7890</p>
-            <p>✉️ hello@aggacrochet.com</p>
-            <p style="margin-top: 20px">Senin–Minggu: 08.00–20.00 WITA</p>
-          </div>
-        </div>
-
-        <div
-          style="
-            text-align: center;
-            margin-top: 80px;
-            padding-top: 30px;
-            border-top: 1px solid #ebc9a8;
-            font-size: 0.9rem;
-            opacity: 0.8;
-          ">
-          © 2026 Agga Crochet • Dibuat dengan ❤️ di Bali
-        </div>
-      </div>
-    </footer>
-
     <script src="js/pattern.js"></script>
   </body>
 </html>

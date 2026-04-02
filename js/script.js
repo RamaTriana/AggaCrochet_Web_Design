@@ -1,24 +1,35 @@
+// =============================================
+// FUNGSI EXISTING (Dipertahankan & Diperbaiki)
+// =============================================
+
 function toggleMobileMenu() {
   const menu = document.getElementById("mobile-menu");
-  menu.style.display = menu.style.display === "none" ? "block" : "none";
+  if (menu) {
+    menu.style.display = menu.style.display === "none" ? "block" : "none";
+  }
 }
 
-document
-  .getElementById("hamburger")
-  .addEventListener("click", toggleMobileMenu);
+const hamburger = document.getElementById("hamburger");
+if (hamburger) {
+  hamburger.addEventListener("click", toggleMobileMenu);
+}
 
 function toggleFAQ(element) {
   const answer = element.nextElementSibling;
+  if (!answer) return;
+
   const isOpen = answer.classList.contains("show");
 
   document.querySelectorAll(".faq-answer").forEach((el) => {
     el.classList.remove("show");
-    el.previousElementSibling.querySelector("span").textContent = "↓";
+    const span = el.previousElementSibling?.querySelector("span");
+    if (span) span.textContent = "↓";
   });
 
   if (!isOpen) {
     answer.classList.add("show");
-    element.querySelector("span").textContent = "↑";
+    const span = element.querySelector("span");
+    if (span) span.textContent = "↑";
   }
 }
 
@@ -26,35 +37,37 @@ let cartCount = 0;
 
 function addToCartDemo(id, name, price) {
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
-  cart.push({
-    id: id,
-    name: name,
-    price: price,
-    qty: 1,
-  });
+  cart.push({ id, name, price, qty: 1 });
   localStorage.setItem("cart", JSON.stringify(cart));
 
-  cartCount++;
-  document.getElementById("cart-count").textContent = cartCount;
+  cartCount = cart.length;
+  const cartCountEl = document.getElementById("cart-count");
+  if (cartCountEl) cartCountEl.textContent = cartCount;
 
+  // Toast
   const toast = document.getElementById("toast");
   const toastText = document.getElementById("toast-text");
-  toastText.innerHTML = `✅ <strong>${name}</strong> berhasil ditambahkan ke keranjang!`;
-  toast.style.display = "flex";
+  if (toast && toastText) {
+    toastText.innerHTML = `✅ <strong>${name}</strong> berhasil ditambahkan ke keranjang!`;
+    toast.style.display = "flex";
 
-  setTimeout(() => {
-    toast.style.display = "none";
-  }, 3000);
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 3000);
+  }
 
+  // Animasi cart icon
   const cartIcon = document.getElementById("cart-icon");
-  cartIcon.style.transform = "scale(1.3)";
-  setTimeout(() => {
-    cartIcon.style.transform = "scale(1)";
-  }, 200);
+  if (cartIcon) {
+    cartIcon.style.transform = "scale(1.3)";
+    setTimeout(() => (cartIcon.style.transform = "scale(1)"), 200);
+  }
 }
 
 function handleScrollAnimation() {
   const elements = document.querySelectorAll(".fade-in");
+  if (elements.length === 0) return;
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -88,16 +101,80 @@ function setActiveNav() {
   );
 }
 
-window.onload = function () {
+// =============================================
+// AUDIO PLAYER - HANYA PLAY SAAT DIKLIK
+// =============================================
+
+let audio;
+let isPlaying = false;
+
+function initAudio() {
+  audio = document.getElementById("bgMusic");
+  const audioControl = document.getElementById("audioControl");
+  const musicStatus = document.getElementById("musicStatus");
+  const musicIcon = document.getElementById("musicIcon");
+
+  if (!audio || !audioControl) return;
+
+  // Set volume
+  audio.volume = 0.35;
+  audio.loop = true;
+
+  // Reset status awal (karena tidak autoplay lagi)
+  if (musicStatus) musicStatus.textContent = "Klik untuk Putar Musik";
+  if (musicIcon) musicIcon.textContent = "🔇";
+
+  // Event klik tombol musik
+  audioControl.addEventListener("click", () => {
+    if (!audio) return;
+
+    if (isPlaying) {
+      // Pause
+      audio.pause();
+      if (musicStatus) musicStatus.textContent = "Musik Dijeda";
+      if (musicIcon) musicIcon.textContent = "🔇";
+      isPlaying = false;
+    } else {
+      // Play
+      audio
+        .play()
+        .then(() => {
+          if (musicStatus) musicStatus.textContent = "Musik Sedang Diputar";
+          if (musicIcon) musicIcon.textContent = "🎵";
+          isPlaying = true;
+          console.log(
+            "%c🎵 Musik Agga Crochet sedang diputar 💖",
+            "color:#B67C4A",
+          );
+        })
+        .catch((err) => {
+          console.error("Gagal memutar musik:", err);
+        });
+    }
+  });
+}
+
+// =============================================
+// INISIALISASI SEMUA
+// =============================================
+
+function initializeApp() {
   handleScrollAnimation();
   smoothScroll();
   setActiveNav();
+  initAudio();
 
+  // Update cart count
   const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
   cartCount = existingCart.length;
-  document.getElementById("cart-count").textContent = cartCount;
+  const cartCountEl = document.getElementById("cart-count");
+  if (cartCountEl) cartCountEl.textContent = cartCount;
 
   console.log(
-    "🎉 Agga Crochet Beranda siap! Cute, cheerful, dan penuh cinta 💖",
+    "%c🎉 Agga Crochet Beranda siap! Cute, cheerful, dan penuh cinta 💖",
+    "color:#B67C4A; font-size:15px;",
   );
-};
+}
+
+// Jalankan saat halaman siap
+document.addEventListener("DOMContentLoaded", initializeApp);

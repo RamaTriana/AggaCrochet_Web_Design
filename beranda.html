@@ -851,6 +851,36 @@
     <div id="toast" class="toast">
       <span id="toast-text"></span>
     </div>
+    <!-- AUDIO ELEMENT -->
+    <audio id="bgMusic" loop preload="auto">
+      <source
+        src="https://assets.mixkit.co/music/preview/296/296.mp3"
+        type="audio/mpeg" />
+      <!-- Ganti dengan file musik kamu sendiri jika ada -->
+      Browser kamu tidak mendukung audio.
+    </audio>
+
+    <!-- AUDIO CONTROL -->
+    <div
+      class="audio-control"
+      id="audioControl"
+      style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: white;
+        padding: 10px 16px;
+        border-radius: 50px;
+        box-shadow: 0 8px 25px rgba(182, 124, 74, 0.25);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 9999;
+        cursor: pointer;
+      ">
+      <span id="musicIcon">🎵</span>
+      <span id="musicStatus">Musik Sedang Diputar</span>
+    </div>
 
     <script src="js/script.js"></script>
   </body>
