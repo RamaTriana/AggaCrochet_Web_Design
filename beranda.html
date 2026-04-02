@@ -1,399 +1,857 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AggaCrochet - Marketplace Kerajinan Rajut Handmade">
-    <title>AggaCrochet | Beranda</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        /* Tambahan khusus halaman Beranda */
-        .hero-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 1;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-    </style>
-</head>
-<body>
-    <!-- NAVBAR (sama untuk semua halaman) -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <!-- Logo Kiri -->
-            <div class="logo">
-                <span class="logo-icon">🧶</span>
-                AggaCrochet
-            </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Agga Crochet - Handmade crochet lucu penuh cinta dari Bali" />
+    <title>Agga Crochet • Beranda</title>
 
-            <!-- Search Bar Tengah -->
-            <div class="search-bar">
-                <input type="text" id="navbar-search" placeholder="Cari benang, boneka, atau aksesoris rajut...">
-                <button onclick="handleNavbarSearch()">
-                    <span>🔎</span>
-                </button>
-            </div>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500&amp;family=Poppins:wght@400;500;600&amp;display=swap"
+      rel="stylesheet" />
 
-            <!-- Menu Kanan -->
-            <ul class="nav-menu">
-                <li><a href="beranda.html" class="active">Beranda</a></li>
-                <li><a href="marketplace.html">Marketplace</a></li>
-                <li>
-                    <a href="keranjang.html" class="cart-link">
-                        Keranjang
-                        <span id="cart-count-navbar" class="cart-count">0</span>
-                    </a>
-                </li>
-                <li><a href="akun.html">Akun</a></li>
-            </ul>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="container nav-container">
+        <!-- Logo -->
+        <a href="beranda.html" class="logo">
+          <span>🧶</span>
+          Agga Crochet
+        </a>
 
-            <!-- Mobile Hamburger -->
-            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+        <!-- Menu Desktop -->
+        <ul class="nav-menu">
+          <li><a href="beranda.html" class="active">Beranda</a></li>
+          <li><a href="marketplace.html">Marketplace</a></li>
+          <li><a href="pattern.html">Pattern</a></li>
+          <li><a href="cart.html">Keranjang</a></li>
+          <li><a href="profile.html">Profil</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <!-- Keranjang -->
+          <a href="cart.html" class="cart-icon" id="cart-icon">
+            🛒
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+
+          <!-- CTA Belanja -->
+          <a href="marketplace.html" class="cta-button"> Belanja Sekarang </a>
+
+          <!-- Hamburger -->
+          <div class="hamburger" id="hamburger">☰</div>
         </div>
+      </div>
 
-        <!-- Mobile Menu -->
-        <div class="mobile-menu" id="mobile-menu">
-            <a href="beranda.html">Beranda</a>
-            <a href="marketplace.html">Marketplace</a>
-            <a href="keranjang.html">Keranjang</a>
-            <a href="akun.html">Akun</a>
-        </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        style="
+          display: none;
+          background: white;
+          padding: 20px;
+          border-top: 1px solid #ebc9a8;
+        ">
+        <ul style="list-style: none">
+          <li style="padding: 12px 0">
+            <a
+              href="index.html"
+              style="color: #6b4423; text-decoration: none; font-size: 1.2rem"
+              >Beranda</a
+            >
+          </li>
+          <li style="padding: 12px 0">
+            <a
+              href="marketplace.html"
+              style="color: #6b4423; text-decoration: none; font-size: 1.2rem"
+              >Marketplace</a
+            >
+          </li>
+          <li style="padding: 12px 0">
+            <a
+              href="pattern.html"
+              style="color: #6b4423; text-decoration: none; font-size: 1.2rem"
+              >Pattern</a
+            >
+          </li>
+          <li style="padding: 12px 0">
+            <a
+              href="cart.html"
+              style="color: #6b4423; text-decoration: none; font-size: 1.2rem"
+              >Keranjang</a
+            >
+          </li>
+          <li style="padding: 12px 0">
+            <a
+              href="profile.html"
+              style="color: #6b4423; text-decoration: none; font-size: 1.2rem"
+              >Profil</a
+            >
+          </li>
+        </ul>
+      </div>
     </nav>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
-        <video class="hero-video" autoplay muted loop playsinline>
-            <!-- GANTI DENGAN VIDEO RAJUT ANDA (contoh stock video knitting loop) -->
-            <!-- Rekomendasi: download gratis dari Pexels/Mixkit lalu upload ke folder Anda -->
-            <source src="https://assets.mixkit.co/videos/preview/754/754-small.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        
-        <div class="hero-overlay"></div>
-        
+      <div class="container">
         <div class="hero-content">
-            <div class="hero-text">
-                <h1>Temukan Keindahan<br>Rajutan Handmade</h1>
-                <p class="subtitle">Setiap benang, setiap jahitan penuh cerita.<br>AggaCrochet – marketplace rajut premium dari para crafter Indonesia.</p>
-                <div class="cta-buttons">
-                    <a href="marketplace.html" class="btn-primary">Belanja Sekarang</a>
-                    <a href="#kategori" class="btn-secondary">Lihat Kategori</a>
-                </div>
-                <div class="trust-badges">
-                    <span>✅ Handmade</span>
-                    <span>✅ Custom Order</span>
-                    <span>✅ 100% Ramah Lingkungan</span>
-                </div>
+          <!-- Text -->
+          <div class="hero-text fade-in">
+            <h1>Temukan Karakter Favoritmu di Agga Crochet</h1>
+            <p>
+              Handmade crochet lucu penuh cinta dari Bali. Setiap benang dirajut
+              dengan hati untuk menemani hari-harimu 💖
+            </p>
+
+            <div class="hero-buttons">
+              <a href="marketplace.html" class="btn-primary">
+                🛍️ Belanja Sekarang
+              </a>
+              <a href="pattern.html" class="btn-secondary">
+                📖 Lihat Tutorial
+              </a>
             </div>
+
+            <div
+              style="
+                margin-top: 40px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                font-size: 1.1rem;
+              ">
+              <div style="display: flex; align-items: center">
+                ⭐⭐⭐⭐⭐
+                <span style="margin-left: 8px; color: #6b4423"
+                  >4.98 (128 ulasan)</span
+                >
+              </div>
+              <div style="height: 24px; width: 1px; background: #ebc9a8"></div>
+              <p style="margin: 0; color: #6b4423">
+                Pengiriman dari Bali ke seluruh Indonesia
+              </p>
+            </div>
+          </div>
+
+          <!-- Illustration -->
+          <div class="hero-illustration">
+            <!-- Floating elements -->
+            <div
+              class="floating-yarn"
+              style="top: 15%; left: 12%; animation-delay: 0s">
+              🧶
+            </div>
+            <div
+              class="floating-yarn"
+              style="top: 28%; right: 18%; animation-delay: 2.3s">
+              🧵
+            </div>
+            <div
+              class="floating-yarn"
+              style="bottom: 22%; left: 25%; animation-delay: 1.1s">
+              🪡
+            </div>
+            <div
+              class="floating-yarn"
+              style="top: 65%; right: 8%; animation-delay: 3.7s">
+              🧶
+            </div>
+
+            <!-- Main illustration (gunakan gambar placeholder crochet yang cute) -->
+            <img
+              src="https://picsum.photos/id/1015/620/620"
+              alt="Boneka rajut Agga Crochet lucu"
+              style="border: 12px solid #ebc9a8; border-radius: 40px" />
+
+            <!-- Cute blob decoration -->
+            <div
+              style="
+                position: absolute;
+                bottom: -20px;
+                right: -30px;
+                width: 160px;
+                height: 160px;
+                background: #ebc9a8;
+                border-radius: 50%;
+                opacity: 0.3;
+                z-index: -1;
+              "></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT -->
     <section class="about">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2>Selamat Datang di AggaCrochet</h2>
-                    <p>Kami adalah marketplace khusus kerajinan rajut handmade yang menghubungkan para crafter Indonesia dengan pecinta rajut di seluruh negeri.</p>
-                    <p>Setiap produk dibuat dengan tangan, penuh cinta, dan menggunakan benang premium berkualitas tinggi. Dari boneka amigurumi lucu hingga aksesoris unik, semua tersedia di sini.</p>
-                    <a href="marketplace.html" class="btn-primary">Jelajahi Marketplace</a>
-                </div>
-                <div class="about-image">
-                    <div class="placeholder-image">
-                        🧶🧣🧥
-                        <p class="caption">Rajut dengan Hati</p>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Tentang Agga Crochet</h2>
+          <p style="max-width: 620px; margin: 0 auto; font-size: 1.25rem">
+            Usaha kecil di Bali yang merajut mimpi dengan benang dan cinta 💕
+          </p>
         </div>
+
+        <div class="about-grid">
+          <div class="about-text fade-in">
+            <p>
+              Agga Crochet lahir dari kecintaan Agga terhadap seni rajut. Setiap
+              produk kami dibuat secara handmade dengan yarn premium, penuh
+              detail, dan penuh cerita. Kami percaya bahwa crochet bukan hanya
+              barang, tapi pelukan hangat yang bisa kamu peluk setiap hari.
+            </p>
+            <p><strong>Handmade by heart • From Bali with love</strong></p>
+            <div
+              style="
+                margin-top: 30px;
+                padding: 20px;
+                background: #f5f0e8;
+                border-radius: 20px;
+              ">
+              <strong>Nilai kami:</strong><br />
+              • 100% handmade di Bali<br />
+              • Custom karakter sesuai request<br />
+              • Yarn impor premium &amp; hypoallergenic<br />
+              • Dikirim dengan cinta ke seluruh Indonesia
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <img
+              src="https://picsum.photos/id/1005/620/520"
+              alt="Proses rajut Agga Crochet"
+              class="about-img" />
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- KATEGORI PRODUK -->
-    <section id="kategori" class="kategori">
-        <div class="container">
-            <h2 class="section-title">Kategori Rajut</h2>
-            <div class="kategori-grid">
-                <a href="marketplace.html?kategori=Boneka%20Rajut" class="kategori-card">
-                    <div class="icon">🧸</div>
-                    <h3>Boneka Rajut</h3>
-                    <p>Amigurumi lucu &amp; custom</p>
-                </a>
-                <a href="marketplace.html?kategori=Benang" class="kategori-card">
-                    <div class="icon">🧶</div>
-                    <h3>Benang Rajut</h3>
-                    <p>Premium cotton, acrylic, wool</p>
-                </a>
-                <a href="marketplace.html?kategori=Gantungan%20Kunci" class="kategori-card">
-                    <div class="icon">🔑</div>
-                    <h3>Gantungan Kunci</h3>
-                    <p>Desain unik &amp; personalized</p>
-                </a>
-                <a href="marketplace.html?kategori=Aksesoris" class="kategori-card">
-                    <div class="icon">🧣</div>
-                    <h3>Aksesoris Lainnya</h3>
-                    <p>Scarf, coaster, pouch, dll</p>
-                </a>
-            </div>
+    <section class="kategori">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Kategori Favorit</h2>
+          <p>Pilih karakter yang bikin hatimu berbunga 🌸</p>
         </div>
+
+        <div class="kategori-grid">
+          <div class="kategori-card fade-in">
+            <span class="kategori-icon">🧢</span>
+            <h3>Headband</h3>
+            <p style="margin-top: 8px; color: #6b4423">
+              Lucu &amp; nyaman untuk rambutmu
+            </p>
+          </div>
+          <div class="kategori-card fade-in">
+            <span class="kategori-icon">🔑</span>
+            <h3>Gantungan Kunci</h3>
+            <p style="margin-top: 8px; color: #6b4423">
+              Mini boneka yang selalu ikut ke mana-mana
+            </p>
+          </div>
+          <div class="kategori-card fade-in">
+            <span class="kategori-icon">🐰</span>
+            <h3>Boneka</h3>
+            <p style="margin-top: 8px; color: #6b4423">
+              Amigurumi karakter favoritmu
+            </p>
+          </div>
+          <div class="kategori-card fade-in">
+            <span class="kategori-icon">🎩</span>
+            <h3>Topi</h3>
+            <p style="margin-top: 8px; color: #6b4423">Hangat &amp; stylish</p>
+          </div>
+          <div class="kategori-card fade-in">
+            <span class="kategori-icon">👜</span>
+            <h3>Tas</h3>
+            <p style="margin-top: 8px; color: #6b4423">
+              Tas mini rajut yang kekinian
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- FEATURED PRODUCTS -->
-    <section class="featured">
-        <div class="container">
-            <div class="section-header">
-                <h2>Produk Unggulan</h2>
-                <a href="marketplace.html" class="see-all">Lihat Semua →</a>
-            </div>
-            <div class="products-grid" id="featured-grid">
-                <!-- Diisi via JS -->
-            </div>
+    <!-- PRODUK UNGGULAN -->
+    <section class="unggulan">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Produk Unggulan ✨</h2>
+          <p>Terlaris minggu ini • Ready stock &amp; custom</p>
         </div>
+
+        <div class="produk-grid">
+          <!-- Produk 1 -->
+          <div class="produk-card fade-in">
+            <img
+              src="https://picsum.photos/id/1016/600/600"
+              alt="Boneka Kucing"
+              class="produk-img" />
+            <div class="produk-info">
+              <h4>Boneka Kucing Meow</h4>
+              <div class="rating">★★★★★</div>
+              <div class="harga">Rp 225.000</div>
+              <div class="produk-footer">
+                <a
+                  href="marketplace.html"
+                  style="color: var(--primary); font-weight: 600"
+                  >Lihat di Marketplace →</a
+                >
+                <button
+                  onclick="addToCartDemo(1, 'Boneka Kucing Meow', 225000)"
+                  style="
+                    background: #b67c4a;
+                    color: white;
+                    border: none;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    font-size: 0.95rem;
+                    cursor: pointer;
+                  ">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk 2 -->
+          <div class="produk-card fade-in">
+            <img
+              src="https://picsum.photos/id/133/600/600"
+              alt="Gantungan Bunny"
+              class="produk-img" />
+            <div class="produk-info">
+              <h4>Gantungan Kunci Bunny</h4>
+              <div class="rating">★★★★☆</div>
+              <div class="harga">Rp 45.000</div>
+              <div class="produk-footer">
+                <a
+                  href="marketplace.html"
+                  style="color: var(--primary); font-weight: 600"
+                  >Lihat di Marketplace →</a
+                >
+                <button
+                  onclick="addToCartDemo(2, 'Gantungan Kunci Bunny', 45000)"
+                  style="
+                    background: #b67c4a;
+                    color: white;
+                    border: none;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    font-size: 0.95rem;
+                    cursor: pointer;
+                  ">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk 3 -->
+          <div class="produk-card fade-in">
+            <img
+              src="https://picsum.photos/id/1009/600/600"
+              alt="Headband Flower"
+              class="produk-img" />
+            <div class="produk-info">
+              <h4>Headband Flower Crown</h4>
+              <div class="rating">★★★★★</div>
+              <div class="harga">Rp 85.000</div>
+              <div class="produk-footer">
+                <a
+                  href="marketplace.html"
+                  style="color: var(--primary); font-weight: 600"
+                  >Lihat di Marketplace →</a
+                >
+                <button
+                  onclick="addToCartDemo(3, 'Headband Flower Crown', 85000)"
+                  style="
+                    background: #b67c4a;
+                    color: white;
+                    border: none;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    font-size: 0.95rem;
+                    cursor: pointer;
+                  ">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk 4 -->
+          <div class="produk-card fade-in">
+            <img
+              src="https://picsum.photos/id/201/600/600"
+              alt="Tas Mini"
+              class="produk-img" />
+            <div class="produk-info">
+              <h4>Tas Mini Cloud</h4>
+              <div class="rating">★★★★☆</div>
+              <div class="harga">Rp 150.000</div>
+              <div class="produk-footer">
+                <a
+                  href="marketplace.html"
+                  style="color: var(--primary); font-weight: 600"
+                  >Lihat di Marketplace →</a
+                >
+                <button
+                  onclick="addToCartDemo(4, 'Tas Mini Cloud', 150000)"
+                  style="
+                    background: #b67c4a;
+                    color: white;
+                    border: none;
+                    padding: 8px 20px;
+                    border-radius: 50px;
+                    font-size: 0.95rem;
+                    cursor: pointer;
+                  ">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- KEUNGGULAN -->
-    <section class="keunggulan">
-        <div class="container">
-            <h2 class="section-title">Kenapa Memilih AggaCrochet?</h2>
-            <div class="keunggulan-grid">
-                <div class="keunggulan-card">
-                    <div class="icon">✋</div>
-                    <h3>100% Handmade</h3>
-                    <p>Dibuat dengan tangan oleh crafter Indonesia</p>
-                </div>
-                <div class="keunggulan-card">
-                    <div class="icon">🎨</div>
-                    <h3>Custom Order</h3>
-                    <p>Buat desain sesuai keinginanmu</p>
-                </div>
-                <div class="keunggulan-card">
-                    <div class="icon">🌱</div>
-                    <h3>Ramah Lingkungan</h3>
-                    <p>Benang organik &amp; packaging eco-friendly</p>
-                </div>
-                <div class="keunggulan-card">
-                    <div class="icon">🇮🇩</div>
-                    <h3>Dukung UMKM</h3>
-                    <p>Langsung dari pengrajin lokal</p>
-                </div>
-            </div>
+    <!-- PATTERN PREVIEW -->
+    <section class="pattern">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Pattern &amp; Tutorial Terbaru</h2>
+          <p>Belajar rajut bareng Agga! 💡</p>
         </div>
+
+        <div class="pattern-grid">
+          <div class="pattern-card fade-in">
+            <img
+              src="https://picsum.photos/id/870/800/500"
+              alt="Tutorial Boneka"
+              style="width: 100%; height: 200px; object-fit: cover" />
+            <div style="padding: 24px">
+              <span
+                style="
+                  background: #ebc9a8;
+                  color: #6b4423;
+                  padding: 4px 14px;
+                  border-radius: 50px;
+                  font-size: 0.85rem;
+                "
+                >Tutorial</span
+              >
+              <h3 style="margin: 14px 0 8px">
+                Cara Merajut Boneka Kucing Pemula
+              </h3>
+              <p style="font-size: 0.95rem; color: #666">
+                2 April 2026 • 8 menit baca
+              </p>
+              <a
+                href="pattern.html"
+                style="
+                  color: var(--primary);
+                  font-weight: 600;
+                  margin-top: 16px;
+                  display: inline-block;
+                "
+                >Baca Selengkapnya →</a
+              >
+            </div>
+          </div>
+
+          <div class="pattern-card fade-in">
+            <img
+              src="https://picsum.photos/id/1003/800/500"
+              alt="Event"
+              style="width: 100%; height: 200px; object-fit: cover" />
+            <div style="padding: 24px">
+              <span
+                style="
+                  background: #b67c4a;
+                  color: white;
+                  padding: 4px 14px;
+                  border-radius: 50px;
+                  font-size: 0.85rem;
+                "
+                >Event</span
+              >
+              <h3 style="margin: 14px 0 8px">
+                Workshop Amigurumi Online April 2026
+              </h3>
+              <p style="font-size: 0.95rem; color: #666">
+                5 April 2026 • Gratis untuk member
+              </p>
+              <a
+                href="pattern.html"
+                style="
+                  color: var(--primary);
+                  font-weight: 600;
+                  margin-top: 16px;
+                  display: inline-block;
+                "
+                >Ikut Sekarang →</a
+              >
+            </div>
+          </div>
+
+          <div class="pattern-card fade-in">
+            <img
+              src="https://picsum.photos/id/106/800/500"
+              alt="Artikel"
+              style="width: 100%; height: 200px; object-fit: cover" />
+            <div style="padding: 24px">
+              <span
+                style="
+                  background: #ebc9a8;
+                  color: #6b4423;
+                  padding: 4px 14px;
+                  border-radius: 50px;
+                  font-size: 0.85rem;
+                "
+                >Artikel</span
+              >
+              <h3 style="margin: 14px 0 8px">
+                Tips Memilih Yarn Premium untuk Rajut
+              </h3>
+              <p style="font-size: 0.95rem; color: #666">
+                1 April 2026 • 6 menit baca
+              </p>
+              <a
+                href="pattern.html"
+                style="
+                  color: var(--primary);
+                  font-weight: 600;
+                  margin-top: 16px;
+                  display: inline-block;
+                "
+                >Baca Selengkapnya →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- TESTIMONI -->
-    <section class="testimoni">
-        <div class="container">
-            <h2 class="section-title">Apa Kata Mereka</h2>
-            <div class="testimoni-grid">
-                <div class="testimoni-card">
-                    <p>"Boneka kucingnya super lucu dan detailnya rapi! Pengiriman cepat."</p>
-                    <div class="customer">
-                        <div class="avatar">👩🏻</div>
-                        <div>
-                            <strong>Sarah Wijaya</strong><br>
-                            <span>Jakarta • 5 hari lalu</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimoni-card">
-                    <p>"Benangnya lembut banget, warna sesuai foto. Sudah repeat order kedua!"</p>
-                    <div class="customer">
-                        <div class="avatar">👨🏻</div>
-                        <div>
-                            <strong>Dimas Prakoso</strong><br>
-                            <span>Bali • 2 minggu lalu</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimoni-card">
-                    <p>"Gantungan kunci custom nama anakku, hadiah terbaik ever ❤️"</p>
-                    <div class="customer">
-                        <div class="avatar">👩🏼</div>
-                        <div>
-                            <strong>Rina Melati</strong><br>
-                            <span>Surabaya • 1 bulan lalu</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- REVIEW PELANGGAN -->
+    <section class="review">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Yang Pelanggan Bilang 💬</h2>
         </div>
+
+        <div class="review-grid">
+          <div class="review-card fade-in">
+            <div class="reviewer">
+              <img src="https://picsum.photos/id/64/80/80" alt="Sinta" />
+              <div>
+                <strong>Sinta Dewi</strong><br />
+                <span style="font-size: 0.9rem; color: #888"
+                  >Denpasar • 3 hari lalu</span
+                >
+              </div>
+            </div>
+            <div class="rating">★★★★★</div>
+            <p>
+              "Boneka dinonya super lucu dan lembut! Anak saya langsung jatuh
+              cinta. Thank you Agga Crochet 💖"
+            </p>
+          </div>
+
+          <div class="review-card fade-in">
+            <div class="reviewer">
+              <img src="https://picsum.photos/id/1009/80/80" alt="Rina" />
+              <div>
+                <strong>Rina Melati</strong><br />
+                <span style="font-size: 0.9rem; color: #888"
+                  >Jakarta • 1 minggu lalu</span
+                >
+              </div>
+            </div>
+            <div class="rating">★★★★☆</div>
+            <p>
+              "Headband-nya pas banget di kepala. Bahannya adem dan
+              warna-warnanya cute. Fast response seller!"
+            </p>
+          </div>
+
+          <div class="review-card fade-in">
+            <div class="reviewer">
+              <img src="https://picsum.photos/id/201/80/80" alt="Budi" />
+              <div>
+                <strong>Budi Santoso</strong><br />
+                <span style="font-size: 0.9rem; color: #888"
+                  >Surabaya • 2 minggu lalu</span
+                >
+              </div>
+            </div>
+            <div class="rating">★★★★★</div>
+            <p>
+              "Custom karakter sesuai request. Kualitas premium, packing rapi,
+              sampai dengan selamat. Recommended!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Kenapa Memilih Agga Crochet?</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card fade-in">
+            <div style="font-size: 52px; margin-bottom: 16px">🧶</div>
+            <h3>100% Handmade</h3>
+            <p>Dirajut satu per satu dengan tangan di Bali</p>
+          </div>
+          <div class="why-card fade-in">
+            <div style="font-size: 52px; margin-bottom: 16px">✨</div>
+            <h3>Custom Karakter</h3>
+            <p>Request wajah, warna, atau bentuk sesuai keinginanmu</p>
+          </div>
+          <div class="why-card fade-in">
+            <div style="font-size: 52px; margin-bottom: 16px">🧵</div>
+            <h3>Yarn Premium</h3>
+            <p>Anti alergi, lembut, dan tahan lama</p>
+          </div>
+          <div class="why-card fade-in">
+            <div style="font-size: 52px; margin-bottom: 16px">❤️</div>
+            <h3>Dibuat dengan Cinta</h3>
+            <p>Setiap produk diberkahi doa dan senyuman</p>
+          </div>
+          <div class="why-card fade-in">
+            <div style="font-size: 52px; margin-bottom: 16px">🎁</div>
+            <h3>Sempurna untuk Hadiah</h3>
+            <p>Packaging cantik + kartu ucapan gratis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+      <div class="container">
+        <h2>Temukan Karakter Favoritmu di Agga Crochet 💖</h2>
+        <p style="font-size: 1.4rem; max-width: 620px; margin: 0 auto 40px">
+          Ribuan pelanggan sudah jatuh cinta. Sekarang giliranmu!
+        </p>
+        <a
+          href="marketplace.html"
+          class="btn-primary"
+          style="font-size: 1.3rem; padding: 22px 52px">
+          🛒 Belanja Sekarang di Marketplace
+        </a>
+      </div>
+    </section>
+
+    <!-- OWNER SECTION -->
+    <section class="owner">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Kenalan dengan Tim Agga Crochet</h2>
+        </div>
+
+        <div class="owner-grid">
+          <div class="owner-card fade-in">
+            <img
+              src="https://picsum.photos/id/1009/120/120"
+              alt="Agga"
+              style="border-radius: 50%; width: 120px; height: 120px" />
+            <div>
+              <h3>Agga Putri</h3>
+              <p style="color: var(--primary); font-weight: 600">
+                Founder &amp; Head Designer
+              </p>
+              <p>
+                "Rajut bukan cuma hobi, tapi cara saya menyebarkan kebahagiaan.
+                Setiap boneka yang lahir adalah pelukan hangat dari Bali."
+              </p>
+            </div>
+          </div>
+
+          <div class="owner-card fade-in">
+            <img
+              src="https://picsum.photos/id/64/120/120"
+              alt="Tim"
+              style="border-radius: 50%; width: 120px; height: 120px" />
+            <div>
+              <h3>Rina &amp; Tim Rajut</h3>
+              <p style="color: var(--primary); font-weight: 600">
+                Crafter Team
+              </p>
+              <p>
+                "Kami adalah 6 ibu-ibu Bali yang merajut bersama. Setiap benang
+                kami rajut sambil cerita dan tertawa."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT PARTNER -->
+    <section class="payment">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Metode Pembayaran yang Mudah</h2>
+          <p>Kami menerima berbagai pembayaran aman &amp; cepat</p>
+        </div>
+
+        <div class="payment-logos">
+          <div class="payment-item">🏦 Bank Jago</div>
+          <div class="payment-item">💳 GoPay</div>
+          <div class="payment-item">📱 QRIS</div>
+          <div class="payment-item">🏦 Bank BPD Bali</div>
+          <div class="payment-item">💰 DANA</div>
+          <div class="payment-item">💳 OVO</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Pertanyaan yang Sering Ditanyakan</h2>
+        </div>
+
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Berapa lama pengerjaan pesanan?
+            <span style="font-size: 1.6rem">↓</span>
+          </div>
+          <div class="faq-answer">
+            Pengerjaan biasanya 3–7 hari kerja tergantung tingkat kerumitan dan
+            jumlah custom. Custom karakter lebih lama maksimal 10 hari.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Bisa custom karakter sesuai request?
+            <span style="font-size: 1.6rem">↓</span>
+          </div>
+          <div class="faq-answer">
+            Bisa banget! Kamu cukup kirim foto atau deskripsi, kami akan buatkan
+            persis seperti yang kamu inginkan 💕
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Apakah bisa kirim ke luar kota / luar pulau?
+            <span style="font-size: 1.6rem">↓</span>
+          </div>
+          <div class="faq-answer">
+            Bisa! Kami mengirim ke seluruh Indonesia via J&amp;T, JNE, dan
+            Sicepat dengan tracking number.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Bahan benang apa yang digunakan?
+            <span style="font-size: 1.6rem">↓</span>
+          </div>
+          <div class="faq-answer">
+            Kami menggunakan yarn premium impor (Baby Cotton, Milk Cotton,
+            Acrylic Soft) yang lembut, anti luntur, dan aman untuk kulit
+            sensitif.
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div>
-                    <p>Marketplace kerajinan rajut handmade terbaik di Indonesia.</p>
-                </div>
-                <div>
-                    <h4>Navigasi</h4>
-                    <a href="beranda.html">Beranda</a>
-                    <a href="marketplace.html">Marketplace</a>
-                    <a href="keranjang.html">Keranjang</a>
-                </div>
-                <div>
-                    <h4>Kategori</h4>
-                    <a href="marketplace.html?kategori=Boneka%20Rajut">Boneka Rajut</a>
-                    <a href="marketplace.html?kategori=Benang">Benang</a>
-                    <a href="marketplace.html?kategori=Gantungan%20Kunci">Gantungan Kunci</a>
-                    <a href="marketplace.html?kategori=Aksesoris">Aksesoris</a>
-                </div>
-                <div>
-                    <h4>Kontak Kami</h4>
-                    <p>📍 Denpasar, Bali</p>
-                    <p>📞 +62 812-3456-7890</p>
-                    <p>✉️ hello@aggacrochet.id</p>
-                    <div class="social">
-                        <a href="#">Instagram</a>
-                        <a href="#">TikTok</a>
-                        <a href="#">WhatsApp</a>
-                    </div>
-                </div>
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">🧶 Agga Crochet</div>
+            <p style="margin-top: 16px; max-width: 320px">
+              Handmade crochet dari Bali dengan penuh cinta. Temukan kehangatan
+              di setiap benang.
+            </p>
+            <div
+              style="
+                margin-top: 30px;
+                display: flex;
+                gap: 16px;
+                font-size: 28px;
+              ">
+              <a href="#" style="color: #ebc9a8">📸</a>
+              <a href="#" style="color: #ebc9a8">🐦</a>
+              <a href="#" style="color: #ebc9a8">📘</a>
             </div>
-            <div class="copyright">
-                © 2026 AggaCrochet. All Rights Reserved. Dibuat dengan ❤️ untuk para crafter Indonesia.
-            </div>
+          </div>
+
+          <div>
+            <strong style="display: block; margin-bottom: 16px"
+              >Navigasi</strong
+            >
+            <a href="index.html" class="footer-link">Beranda</a>
+            <a href="marketplace.html" class="footer-link">Marketplace</a>
+            <a href="pattern.html" class="footer-link"
+              >Pattern &amp; Tutorial</a
+            >
+            <a href="cart.html" class="footer-link">Keranjang</a>
+            <a href="profile.html" class="footer-link">Profil</a>
+          </div>
+
+          <div>
+            <strong style="display: block; margin-bottom: 16px"
+              >Kategori</strong
+            >
+            <a href="#" class="footer-link">Boneka Amigurumi</a>
+            <a href="#" class="footer-link">Gantungan Kunci</a>
+            <a href="#" class="footer-link">Headband &amp; Topi</a>
+            <a href="#" class="footer-link">Tas Rajut</a>
+          </div>
+
+          <div>
+            <strong style="display: block; margin-bottom: 16px"
+              >Kontak Kami</strong
+            >
+            <p>📍 Denpasar, Bali</p>
+            <p>📞 +62 812-3456-7890</p>
+            <p>✉️ hello@aggacrochet.com</p>
+            <p style="margin-top: 20px">Senin–Minggu: 08.00–20.00 WITA</p>
+          </div>
         </div>
+
+        <div
+          style="
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #ebc9a8;
+            font-size: 0.9rem;
+            opacity: 0.8;
+          ">
+          © 2026 Agga Crochet • Dibuat dengan ❤️ di Bali
+        </div>
+      </div>
     </footer>
 
-    <script>
-        // Data produk featured (sama dengan marketplace)
-        const featuredProducts = [
-            {
-                id: 1,
-                name: "Boneka Kucing Amigurumi",
-                price: 175000,
-                rating: 5,
-                img: "https://picsum.photos/id/1015/300/300"
-            },
-            {
-                id: 2,
-                name: "Benang Cotton Premium 500g",
-                price: 85000,
-                rating: 4,
-                img: "https://picsum.photos/id/201/300/300"
-            },
-            {
-                id: 3,
-                name: "Gantungan Kunci Bunga Mawar",
-                price: 35000,
-                rating: 5,
-                img: "https://picsum.photos/id/301/300/300"
-            },
-            {
-                id: 4,
-                name: "Scarf Rajut Pastel",
-                price: 95000,
-                rating: 4,
-                img: "https://picsum.photos/id/401/300/300"
-            }
-        ];
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">
+      <span id="toast-text"></span>
+    </div>
 
-        // Render featured products
-        function renderFeatured() {
-            const grid = document.getElementById('featured-grid');
-            grid.innerHTML = featuredProducts.map(p => `
-                <div class="product-card" onclick="goToProductDetail(${p.id})">
-                    <img src="${p.img}" alt="${p.name}">
-                    <div class="product-info">
-                        <h3>${p.name}</h3>
-                        <div class="price-rating">
-                            <span class="price">Rp ${p.price.toLocaleString('id-ID')}</span>
-                            <span class="rating">★ ${p.rating}</span>
-                        </div>
-                        <button class="add-to-cart-btn" onclick="event.stopImmediatePropagation(); addToCart(${p.id});">+ Keranjang</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Fungsi tambah ke keranjang (shared via localStorage)
-        function addToCart(id) {
-            let cart = JSON.parse(localStorage.getItem('aggacart')) || [];
-            const product = featuredProducts.find(p => p.id === id) || 
-                           {id: id, name: "Produk Rajut", price: 100000}; // fallback
-            const existing = cart.find(item => item.id === id);
-            
-            if (existing) {
-                existing.qty = (existing.qty || 1) + 1;
-            } else {
-                cart.push({...product, qty: 1});
-            }
-            
-            localStorage.setItem('aggacart', JSON.stringify(cart));
-            updateCartCount();
-            
-            // Animasi feedback
-            const btn = event.currentTarget;
-            btn.textContent = '✓ Ditambahkan!';
-            setTimeout(() => btn.textContent = '+ Keranjang', 1500);
-        }
-
-        function updateCartCount() {
-            const countEl = document.getElementById('cart-count-navbar');
-            const cart = JSON.parse(localStorage.getItem('aggacart')) || [];
-            countEl.textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-        }
-
-        // Navbar search handler
-        function handleNavbarSearch() {
-            const query = document.getElementById('navbar-search').value.trim();
-            if (query) {
-                window.location.href = `marketplace.html?search=${encodeURIComponent(query)}`;
-            }
-        }
-
-        // Mobile menu
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-        }
-
-        // Redirect ke detail (demo)
-        function goToProductDetail(id) {
-            alert(`🔗 Demo: Kamu mengklik detail produk ID ${id}\n\nDi website asli akan membuka halaman detail produk.`);
-            // window.location.href = `detail.html?id=${id}`;
-        }
-
-        // Scroll fade-in animation sederhana
-        function initScrollAnimation() {
-            const sections = document.querySelectorAll('.about, .kategori, .featured, .keunggulan, .testimoni');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, { threshold: 0.15 });
-            
-            sections.forEach(section => {
-                section.style.opacity = '0';
-                section.style.transform = 'translateY(30px)';
-                section.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
-                observer.observe(section);
-            });
-        }
-
-        // Init semua
-        window.onload = function() {
-            renderFeatured();
-            updateCartCount();
-            initScrollAnimation();
-            
-            // Update cart count setiap 2 detik (jika ada perubahan dari tab lain)
-            setInterval(updateCartCount, 2000);
-            
-            console.log('%c✅ AggaCrochet Beranda siap! (Pure HTML + CSS + JS)', 'color:#81c3d7; font-weight:bold');
-        };
-    </script>
-</body>
+    <script src="js/script.js"></script>
+  </body>
 </html>

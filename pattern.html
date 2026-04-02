@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pattern & Tutorial - Agga Crochet</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500&amp;family=Poppins:wght@400;500;600&amp;display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/pattern.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="container nav-container">
+        <a href="index.html" class="logo"> <span>🧶</span> Agga Crochet </a>
+
+        <ul class="nav-menu">
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="marketplace.html">Marketplace</a></li>
+          <li><a href="pattern.html" class="active">Pattern</a></li>
+          <li><a href="cart.html">Keranjang</a></li>
+          <li><a href="profile.html">Profil</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <a href="cart.html" class="cart-icon" id="cart-icon">
+            🛒
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+          <div class="hamburger" id="hamburger">☰</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="pattern-header">
+      <div class="container">
+        <h1>Pattern &amp; Tutorial</h1>
+        <p>
+          Belajar merajut bersama Agga Crochet. Dari tutorial pemula hingga
+          event spesial, semua ada di sini 💕
+        </p>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTER -->
+    <div class="search-filter">
+      <div class="container">
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari tutorial, event, atau artikel..." />
+
+          <select id="categoryFilter">
+            <option value="all">Semua Kategori</option>
+            <option value="tutorial">Tutorial</option>
+            <option value="event">Event / Workshop</option>
+            <option value="artikel">Artikel</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN CONTENT -->
+    <section class="content-section">
+      <div class="container">
+        <div class="pattern-grid" id="patternGrid">
+          <!-- Konten di-generate oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL DETAIL -->
+    <div class="modal" id="detailModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle"></h2>
+          <button
+            onclick="closeModal()"
+            style="
+              background: none;
+              border: none;
+              font-size: 2rem;
+              cursor: pointer;
+            ">
+            ×
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Isi modal diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+      <span id="toast-text"></span>
+    </div>
+
+    <script src="js/pattern.js"></script>
+  </body>
+</html>
