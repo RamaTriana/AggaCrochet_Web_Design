@@ -328,3 +328,33 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+/* FOOTER */
+footer {
+  background: #6b4423;
+  color: #ebc9a8;
+  padding: 80px 0 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+}
+
+.footer-logo {
+  font-size: 32px;
+  color: #ebc9a8;
+}
+
+.footer-link {
+  color: #ebc9a8;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: white;
+}
