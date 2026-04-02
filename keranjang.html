@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AggaCrochet | Keranjang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Cari di keranjang..." disabled>
+                <button>🔎</button>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="beranda.html">Beranda</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="keranjang.html" class="active">Keranjang <span id="cart-count-navbar" class="cart-count">0</span></a></li>
+                <li><a href="akun.html">Akun</a></li>
+            </ul>
+            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="beranda.html">Beranda</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="keranjang.html">Keranjang</a>
+            <a href="akun.html">Akun</a>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px;">
+        <h1>Keranjang Belanja</h1>
+        <div id="cart-empty" class="hidden">
+            <p>Keranjangmu kosong 🧶</p>
+            <a href="marketplace.html" class="btn-primary">Belanja Sekarang</a>
+        </div>
+        
+        <div id="cart-content">
+            <div class="cart-items" id="cart-items"></div>
+            
+            <div class="cart-summary">
+                <h3>Ringkasan Pesanan</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Pengiriman (estimasi)</span>
+                    <span>Rp 25.000</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">Rp 0</span>
+                </div>
+                <button onclick="checkout()" class="btn-primary" style="width:100%; margin-top:20px;">Lanjut ke Pembayaran</button>
+                <p style="text-align:center; margin-top:10px; font-size:0.9rem;">💳 Pembayaran aman via transfer / e-wallet</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <!-- sama seperti halaman lain -->
+        <div class="container">
+            <div class="footer-grid">
+                <div><div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div></div>
+                <div><h4>Navigasi</h4><a href="beranda.html">Beranda</a><a href="marketplace.html">Marketplace</a></div>
+                <div><h4>Kontak Kami</h4><p>📍 Denpasar, Bali</p><p>📞 +62 812-3456-7890</p></div>
+            </div>
+            <div class="copyright">© 2026 AggaCrochet</div>
+        </div>
+    </footer>
+
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            const container = document.getElementById('cart-items');
+            const empty = document.getElementById('cart-empty');
+            const content = document.getElementById('cart-content');
+            
+            if (cart.length === 0) {
+                empty.classList.remove('hidden');
+                content.classList.add('hidden');
+                return;
+            }
+            
+            empty.classList.add('hidden');
+            content.classList.remove('hidden');
+            
+            let html = '';
+            let subtotal = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * (item.qty || 1);
+                subtotal += itemTotal;
+                html += `
+                <div class="cart-item">
+                    <img src="${item.img || 'https://picsum.photos/id/1015/80/80'}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p class="category">${item.category || ''}</p>
+                        <div class="qty-control">
+                            <button onclick="changeQty(${index}, -1)">–</button>
+                            <span>${item.qty || 1}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-price">
+                        Rp ${(item.price * (item.qty || 1)).toLocaleString('id-ID')}
+                        <button onclick="removeFromCart(${index})" class="remove-btn">Hapus</button>
+                    </div>
+                </div>`;
+            });
+            
+            container.innerHTML = html;
+            
+            document.getElementById('subtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('total').textContent = `Rp ${(subtotal + 25000).toLocaleString('id-ID')}`;
+        }
+        
+        function changeQty(index, change) {
+            let cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            if (!cart[index]) return;
+            cart[index].qty = (cart[index].qty || 1) + change;
+            if (cart[index].qty < 1) cart[index].qty = 1;
+            localStorage.setItem('aggacart', JSON.stringify(cart));
+            loadCart();
+            updateCartCount();
+        }
+        
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('aggacart', JSON.stringify(cart));
+            loadCart();
+            updateCartCount();
+        }
+        
+        function checkout() {
+            if (confirm('Demo checkout berhasil!\n\nPesananmu akan diproses (ini hanya simulasi)')) {
+                localStorage.removeItem('aggacart');
+                loadCart();
+                alert('🎉 Terima kasih! Pesananmu telah masuk ke proses pembayaran.');
+            }
+        }
+        
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count-navbar');
+            const cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            countEl.textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        window.onload = function() {
+            loadCart();
+            updateCartCount();
+        };
+    </script>
+</body>
+</html>

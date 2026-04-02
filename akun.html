@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AggaCrochet | Akun</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-tabs { display: flex; margin-bottom: 30px; }
+        .auth-tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; border-bottom: 3px solid transparent; }
+        .auth-tab.active { border-bottom: 3px solid #81c3d7; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div>
+            <div class="search-bar"><input type="text" placeholder="Cari..." disabled><button>🔎</button></div>
+            <ul class="nav-menu">
+                <li><a href="beranda.html">Beranda</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="keranjang.html">Keranjang <span id="cart-count-navbar" class="cart-count">0</span></a></li>
+                <li><a href="akun.html" class="active">Akun</a></li>
+            </ul>
+            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="beranda.html">Beranda</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="keranjang.html">Keranjang</a>
+            <a href="akun.html">Akun</a>
+        </div>
+    </nav>
+
+    <div class="container auth-page">
+        <div class="auth-box">
+            <h2>Selamat Datang Kembali 👋</h2>
+            
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <div onclick="switchTab(0)" id="tab-login" class="auth-tab active">Login</div>
+                <div onclick="switchTab(1)" id="tab-register" class="auth-tab">Daftar</div>
+            </div>
+            
+            <!-- Form Login -->
+            <div id="login-form">
+                <form onsubmit="handleLogin(event)">
+                    <label>Email</label>
+                    <input type="email" value="demo@aggacrochet.id" required>
+                    <label>Password</label>
+                    <input type="password" value="demo123" required>
+                    <button type="submit" class="btn-primary">Masuk</button>
+                </form>
+                <p style="text-align:center; margin:15px 0;">Belum punya akun? <span onclick="switchTab(1)" style="color:#81c3d7;cursor:pointer;">Daftar sekarang</span></p>
+            </div>
+            
+            <!-- Form Register -->
+            <div id="register-form" class="hidden">
+                <form onsubmit="handleRegister(event)">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Nama kamu" required>
+                    <label>Email</label>
+                    <input type="email" placeholder="email@kamu.com" required>
+                    <label>Password</label>
+                    <input type="password" placeholder="Minimal 6 karakter" required>
+                    <label>Konfirmasi Password</label>
+                    <input type="password" required>
+                    <button type="submit" class="btn-primary">Daftar</button>
+                </form>
+                <p style="text-align:center; margin:15px 0;">Sudah punya akun? <span onclick="switchTab(0)" style="color:#81c3d7;cursor:pointer;">Login</span></p>
+            </div>
+            
+            <div class="social-login">
+                <p>Atau login dengan</p>
+                <button onclick="fakeGoogleLogin()">Google</button>
+                <button onclick="fakeWhatsappLogin()">WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div></div>
+                <div><h4>Navigasi</h4><a href="beranda.html">Beranda</a><a href="marketplace.html">Marketplace</a></div>
+                <div><h4>Kontak Kami</h4><p>📍 Denpasar, Bali</p><p>📞 +62 812-3456-7890</p></div>
+            </div>
+            <div class="copyright">© 2026 AggaCrochet</div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(n) {
+            document.getElementById('tab-login').classList.toggle('active', n === 0);
+            document.getElementById('tab-register').classList.toggle('active', n === 1);
+            document.getElementById('login-form').classList.toggle('hidden', n !== 0);
+            document.getElementById('register-form').classList.toggle('hidden', n !== 1);
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('✅ Login berhasil! Selamat datang kembali di AggaCrochet 🎉\n\n(Akun demo)');
+            window.location.href = 'beranda.html';
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            alert('✅ Pendaftaran berhasil! Akunmu sudah aktif.\n\nSekarang kamu bisa login.');
+            switchTab(0);
+        }
+        
+        function fakeGoogleLogin() {
+            alert('🔗 Login dengan Google (demo)');
+            window.location.href = 'beranda.html';
+        }
+        
+        function fakeWhatsappLogin() {
+            alert('🔗 Login dengan WhatsApp (demo)');
+            window.location.href = 'beranda.html';
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count-navbar');
+            const cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            countEl.textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+        }
+        
+        window.onload = updateCartCount;
+    </script>
+</body>
+</html>

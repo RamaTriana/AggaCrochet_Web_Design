@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AggaCrochet | Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR sama persis seperti beranda.html -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🧶</span>
+                AggaCrochet
+            </div>
+            <div class="search-bar">
+                <input type="text" id="marketplace-search" placeholder="Cari produk rajut...">
+                <button onclick="filterProducts()">🔎</button>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="beranda.html">Beranda</a></li>
+                <li><a href="marketplace.html" class="active">Marketplace</a></li>
+                <li><a href="keranjang.html" class="cart-link">Keranjang <span id="cart-count-navbar" class="cart-count">0</span></a></li>
+                <li><a href="akun.html">Akun</a></li>
+            </ul>
+            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="beranda.html">Beranda</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="keranjang.html">Keranjang</a>
+            <a href="akun.html">Akun</a>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px;">
+        <h1>Marketplace Rajut</h1>
+        <p class="subtitle" style="margin-bottom: 30px;">Temukan ribuan produk rajut handmade dari crafter Indonesia</p>
+
+        <!-- FILTER KATEGORI -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterByCategory('all')">Semua</button>
+            <button class="filter-btn" onclick="filterByCategory('Boneka Rajut')">Boneka Rajut</button>
+            <button class="filter-btn" onclick="filterByCategory('Benang')">Benang</button>
+            <button class="filter-btn" onclick="filterByCategory('Gantungan Kunci')">Gantungan Kunci</button>
+            <button class="filter-btn" onclick="filterByCategory('Aksesoris')">Aksesoris</button>
+        </div>
+
+        <!-- GRID PRODUK -->
+        <div class="products-grid" id="products-grid">
+            <!-- Diisi oleh JavaScript -->
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div>
+                    <p>Marketplace kerajinan rajut handmade terbaik di Indonesia.</p>
+                </div>
+                <div>
+                    <h4>Navigasi</h4>
+                    <a href="beranda.html">Beranda</a>
+                    <a href="marketplace.html">Marketplace</a>
+                    <a href="keranjang.html">Keranjang</a>
+                </div>
+                <div>
+                    <h4>Kategori</h4>
+                    <a href="marketplace.html?kategori=Boneka%20Rajut">Boneka Rajut</a>
+                    <a href="marketplace.html?kategori=Benang">Benang</a>
+                    <a href="marketplace.html?kategori=Gantungan%20Kunci">Gantungan Kunci</a>
+                    <a href="marketplace.html?kategori=Aksesoris">Aksesoris</a>
+                </div>
+                <div>
+                    <h4>Kontak Kami</h4>
+                    <p>📍 Denpasar, Bali</p>
+                    <p>📞 +62 812-3456-7890</p>
+                    <p>✉️ hello@aggacrochet.id</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 AggaCrochet. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data produk lengkap (bisa ditambah)
+        let allProducts = [
+            { id: 1, name: "Boneka Kucing Amigurumi", category: "Boneka Rajut", price: 175000, rating: 5, img: "https://picsum.photos/id/1015/300/300" },
+            { id: 2, name: "Boneka Beruang Teddy", category: "Boneka Rajut", price: 210000, rating: 5, img: "https://picsum.photos/id/102/300/300" },
+            { id: 3, name: "Benang Cotton Premium 500g - Pastel Blue", category: "Benang", price: 85000, rating: 4, img: "https://picsum.photos/id/201/300/300" },
+            { id: 4, name: "Benang Acrylic Soft 250g - Cream", category: "Benang", price: 65000, rating: 5, img: "https://picsum.photos/id/202/300/300" },
+            { id: 5, name: "Gantungan Kunci Bunga Mawar", category: "Gantungan Kunci", price: 35000, rating: 5, img: "https://picsum.photos/id/301/300/300" },
+            { id: 6, name: "Gantungan Kunci Mini Turtle", category: "Gantungan Kunci", price: 42000, rating: 4, img: "https://picsum.photos/id/302/300/300" },
+            { id: 7, name: "Scarf Rajut Panjang Pastel", category: "Aksesoris", price: 95000, rating: 5, img: "https://picsum.photos/id/401/300/300" },
+            { id: 8, name: "Coaster Rajut Set of 4", category: "Aksesoris", price: 45000, rating: 4, img: "https://picsum.photos/id/402/300/300" },
+            { id: 9, name: "Boneka Unicorn Custom", category: "Boneka Rajut", price: 250000, rating: 5, img: "https://picsum.photos/id/103/300/300" },
+            { id: 10, name: "Pouch Rajut Mini", category: "Aksesoris", price: 55000, rating: 4, img: "https://picsum.photos/id/403/300/300" }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderProducts(products) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" alt="${p.name}">
+                    <div class="product-info">
+                        <span class="category-tag">${p.category}</span>
+                        <h3>${p.name}</h3>
+                        <div class="price-rating">
+                            <span class="price">Rp ${p.price.toLocaleString('id-ID')}</span>
+                            <span class="rating">★ ${p.rating}</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${p.id}); event.stopImmediatePropagation();">+ Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            if (products.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding:40px;">Tidak ada produk ditemukan 😔</p>`;
+            }
+        }
+
+        function filterByCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === (cat === 'all' ? 'Semua' : cat));
+            });
+            
+            let filtered = allProducts;
+            if (cat !== 'all') {
+                filtered = allProducts.filter(p => p.category === cat);
+            }
+            renderProducts(filtered);
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('marketplace-search').value.toLowerCase().trim();
+            let filtered = allProducts;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+            
+            if (query) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(query) || 
+                    p.category.toLowerCase().includes(query)
+                );
+            }
+            renderProducts(filtered);
+        }
+
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            const product = allProducts.find(p => p.id === id);
+            
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({...product, qty: 1});
+            }
+            
+            localStorage.setItem('aggacart', JSON.stringify(cart));
+            updateCartCount();
+            
+            const btns = document.querySelectorAll('.add-to-cart-btn');
+            btns.forEach(b => {
+                if (b.getAttribute('onclick').includes(id)) {
+                    const originalText = b.textContent;
+                    b.textContent = '✓ Ditambahkan!';
+                    setTimeout(() => b.textContent = originalText, 1500);
+                }
+            });
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count-navbar');
+            const cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            countEl.textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        window.onload = function() {
+            // Cek query parameter dari URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchParam = urlParams.get('search');
+            const kategoriParam = urlParams.get('kategori');
+            
+            renderProducts(allProducts);
+            updateCartCount();
+            
+            if (kategoriParam) {
+                filterByCategory(kategoriParam);
+            }
+            if (searchParam) {
+                document.getElementById('marketplace-search').value = searchParam;
+                filterProducts();
+            }
+            
+            console.log('%c✅ Marketplace AggaCrochet siap!', 'color:#81c3d7');
+        };
+    </script>
+</body>
+</html>

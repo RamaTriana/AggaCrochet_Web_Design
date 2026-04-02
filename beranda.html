@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AggaCrochet - Marketplace Kerajinan Rajut Handmade">
+    <title>AggaCrochet | Beranda</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tambahan khusus halaman Beranda */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR (sama untuk semua halaman) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo Kiri -->
+            <div class="logo">
+                <span class="logo-icon">🧶</span>
+                AggaCrochet
+            </div>
+
+            <!-- Search Bar Tengah -->
+            <div class="search-bar">
+                <input type="text" id="navbar-search" placeholder="Cari benang, boneka, atau aksesoris rajut...">
+                <button onclick="handleNavbarSearch()">
+                    <span>🔎</span>
+                </button>
+            </div>
+
+            <!-- Menu Kanan -->
+            <ul class="nav-menu">
+                <li><a href="beranda.html" class="active">Beranda</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li>
+                    <a href="keranjang.html" class="cart-link">
+                        Keranjang
+                        <span id="cart-count-navbar" class="cart-count">0</span>
+                    </a>
+                </li>
+                <li><a href="akun.html">Akun</a></li>
+            </ul>
+
+            <!-- Mobile Hamburger -->
+            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="beranda.html">Beranda</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="keranjang.html">Keranjang</a>
+            <a href="akun.html">Akun</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <!-- GANTI DENGAN VIDEO RAJUT ANDA (contoh stock video knitting loop) -->
+            <!-- Rekomendasi: download gratis dari Pexels/Mixkit lalu upload ke folder Anda -->
+            <source src="https://assets.mixkit.co/videos/preview/754/754-small.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Temukan Keindahan<br>Rajutan Handmade</h1>
+                <p class="subtitle">Setiap benang, setiap jahitan penuh cerita.<br>AggaCrochet – marketplace rajut premium dari para crafter Indonesia.</p>
+                <div class="cta-buttons">
+                    <a href="marketplace.html" class="btn-primary">Belanja Sekarang</a>
+                    <a href="#kategori" class="btn-secondary">Lihat Kategori</a>
+                </div>
+                <div class="trust-badges">
+                    <span>✅ Handmade</span>
+                    <span>✅ Custom Order</span>
+                    <span>✅ 100% Ramah Lingkungan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Selamat Datang di AggaCrochet</h2>
+                    <p>Kami adalah marketplace khusus kerajinan rajut handmade yang menghubungkan para crafter Indonesia dengan pecinta rajut di seluruh negeri.</p>
+                    <p>Setiap produk dibuat dengan tangan, penuh cinta, dan menggunakan benang premium berkualitas tinggi. Dari boneka amigurumi lucu hingga aksesoris unik, semua tersedia di sini.</p>
+                    <a href="marketplace.html" class="btn-primary">Jelajahi Marketplace</a>
+                </div>
+                <div class="about-image">
+                    <div class="placeholder-image">
+                        🧶🧣🧥
+                        <p class="caption">Rajut dengan Hati</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KATEGORI PRODUK -->
+    <section id="kategori" class="kategori">
+        <div class="container">
+            <h2 class="section-title">Kategori Rajut</h2>
+            <div class="kategori-grid">
+                <a href="marketplace.html?kategori=Boneka%20Rajut" class="kategori-card">
+                    <div class="icon">🧸</div>
+                    <h3>Boneka Rajut</h3>
+                    <p>Amigurumi lucu &amp; custom</p>
+                </a>
+                <a href="marketplace.html?kategori=Benang" class="kategori-card">
+                    <div class="icon">🧶</div>
+                    <h3>Benang Rajut</h3>
+                    <p>Premium cotton, acrylic, wool</p>
+                </a>
+                <a href="marketplace.html?kategori=Gantungan%20Kunci" class="kategori-card">
+                    <div class="icon">🔑</div>
+                    <h3>Gantungan Kunci</h3>
+                    <p>Desain unik &amp; personalized</p>
+                </a>
+                <a href="marketplace.html?kategori=Aksesoris" class="kategori-card">
+                    <div class="icon">🧣</div>
+                    <h3>Aksesoris Lainnya</h3>
+                    <p>Scarf, coaster, pouch, dll</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produk Unggulan</h2>
+                <a href="marketplace.html" class="see-all">Lihat Semua →</a>
+            </div>
+            <div class="products-grid" id="featured-grid">
+                <!-- Diisi via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="keunggulan">
+        <div class="container">
+            <h2 class="section-title">Kenapa Memilih AggaCrochet?</h2>
+            <div class="keunggulan-grid">
+                <div class="keunggulan-card">
+                    <div class="icon">✋</div>
+                    <h3>100% Handmade</h3>
+                    <p>Dibuat dengan tangan oleh crafter Indonesia</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="icon">🎨</div>
+                    <h3>Custom Order</h3>
+                    <p>Buat desain sesuai keinginanmu</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="icon">🌱</div>
+                    <h3>Ramah Lingkungan</h3>
+                    <p>Benang organik &amp; packaging eco-friendly</p>
+                </div>
+                <div class="keunggulan-card">
+                    <div class="icon">🇮🇩</div>
+                    <h3>Dukung UMKM</h3>
+                    <p>Langsung dari pengrajin lokal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="testimoni">
+        <div class="container">
+            <h2 class="section-title">Apa Kata Mereka</h2>
+            <div class="testimoni-grid">
+                <div class="testimoni-card">
+                    <p>"Boneka kucingnya super lucu dan detailnya rapi! Pengiriman cepat."</p>
+                    <div class="customer">
+                        <div class="avatar">👩🏻</div>
+                        <div>
+                            <strong>Sarah Wijaya</strong><br>
+                            <span>Jakarta • 5 hari lalu</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimoni-card">
+                    <p>"Benangnya lembut banget, warna sesuai foto. Sudah repeat order kedua!"</p>
+                    <div class="customer">
+                        <div class="avatar">👨🏻</div>
+                        <div>
+                            <strong>Dimas Prakoso</strong><br>
+                            <span>Bali • 2 minggu lalu</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimoni-card">
+                    <p>"Gantungan kunci custom nama anakku, hadiah terbaik ever ❤️"</p>
+                    <div class="customer">
+                        <div class="avatar">👩🏼</div>
+                        <div>
+                            <strong>Rina Melati</strong><br>
+                            <span>Surabaya • 1 bulan lalu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo"><span class="logo-icon">🧶</span> AggaCrochet</div>
+                    <p>Marketplace kerajinan rajut handmade terbaik di Indonesia.</p>
+                </div>
+                <div>
+                    <h4>Navigasi</h4>
+                    <a href="beranda.html">Beranda</a>
+                    <a href="marketplace.html">Marketplace</a>
+                    <a href="keranjang.html">Keranjang</a>
+                </div>
+                <div>
+                    <h4>Kategori</h4>
+                    <a href="marketplace.html?kategori=Boneka%20Rajut">Boneka Rajut</a>
+                    <a href="marketplace.html?kategori=Benang">Benang</a>
+                    <a href="marketplace.html?kategori=Gantungan%20Kunci">Gantungan Kunci</a>
+                    <a href="marketplace.html?kategori=Aksesoris">Aksesoris</a>
+                </div>
+                <div>
+                    <h4>Kontak Kami</h4>
+                    <p>📍 Denpasar, Bali</p>
+                    <p>📞 +62 812-3456-7890</p>
+                    <p>✉️ hello@aggacrochet.id</p>
+                    <div class="social">
+                        <a href="#">Instagram</a>
+                        <a href="#">TikTok</a>
+                        <a href="#">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 AggaCrochet. All Rights Reserved. Dibuat dengan ❤️ untuk para crafter Indonesia.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data produk featured (sama dengan marketplace)
+        const featuredProducts = [
+            {
+                id: 1,
+                name: "Boneka Kucing Amigurumi",
+                price: 175000,
+                rating: 5,
+                img: "https://picsum.photos/id/1015/300/300"
+            },
+            {
+                id: 2,
+                name: "Benang Cotton Premium 500g",
+                price: 85000,
+                rating: 4,
+                img: "https://picsum.photos/id/201/300/300"
+            },
+            {
+                id: 3,
+                name: "Gantungan Kunci Bunga Mawar",
+                price: 35000,
+                rating: 5,
+                img: "https://picsum.photos/id/301/300/300"
+            },
+            {
+                id: 4,
+                name: "Scarf Rajut Pastel",
+                price: 95000,
+                rating: 4,
+                img: "https://picsum.photos/id/401/300/300"
+            }
+        ];
+
+        // Render featured products
+        function renderFeatured() {
+            const grid = document.getElementById('featured-grid');
+            grid.innerHTML = featuredProducts.map(p => `
+                <div class="product-card" onclick="goToProductDetail(${p.id})">
+                    <img src="${p.img}" alt="${p.name}">
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <div class="price-rating">
+                            <span class="price">Rp ${p.price.toLocaleString('id-ID')}</span>
+                            <span class="rating">★ ${p.rating}</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="event.stopImmediatePropagation(); addToCart(${p.id});">+ Keranjang</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Fungsi tambah ke keranjang (shared via localStorage)
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            const product = featuredProducts.find(p => p.id === id) || 
+                           {id: id, name: "Produk Rajut", price: 100000}; // fallback
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({...product, qty: 1});
+            }
+            
+            localStorage.setItem('aggacart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Animasi feedback
+            const btn = event.currentTarget;
+            btn.textContent = '✓ Ditambahkan!';
+            setTimeout(() => btn.textContent = '+ Keranjang', 1500);
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count-navbar');
+            const cart = JSON.parse(localStorage.getItem('aggacart')) || [];
+            countEl.textContent = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+        }
+
+        // Navbar search handler
+        function handleNavbarSearch() {
+            const query = document.getElementById('navbar-search').value.trim();
+            if (query) {
+                window.location.href = `marketplace.html?search=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Redirect ke detail (demo)
+        function goToProductDetail(id) {
+            alert(`🔗 Demo: Kamu mengklik detail produk ID ${id}\n\nDi website asli akan membuka halaman detail produk.`);
+            // window.location.href = `detail.html?id=${id}`;
+        }
+
+        // Scroll fade-in animation sederhana
+        function initScrollAnimation() {
+            const sections = document.querySelectorAll('.about, .kategori, .featured, .keunggulan, .testimoni');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.15 });
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                observer.observe(section);
+            });
+        }
+
+        // Init semua
+        window.onload = function() {
+            renderFeatured();
+            updateCartCount();
+            initScrollAnimation();
+            
+            // Update cart count setiap 2 detik (jika ada perubahan dari tab lain)
+            setInterval(updateCartCount, 2000);
+            
+            console.log('%c✅ AggaCrochet Beranda siap! (Pure HTML + CSS + JS)', 'color:#81c3d7; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
